@@ -135,7 +135,7 @@ describe('Deactivate customer', () => {
 
     const businessQuery = getDeactivateCustomerGqlMutation()
     const res = await makePostCall(businessQuery, jqlVars)
-    expect(res.status).to.equal(200)
+    expect(res.status).to.equal(403) // As we have no way of "reactivating" a customer (which makes test data robustness tricky), we test this case against a CRN which is marked as "not de-activatable"
   })
 })
 
