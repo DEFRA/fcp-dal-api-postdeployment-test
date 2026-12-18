@@ -27,7 +27,8 @@
     "report": "allure generate allure-results --single-file --clean",
     "report:publish": "npm run report; ./bin/publish-tests.sh",
     "check:synthetic-ids": "sfd-id-check --staged",
-    "knip": "knip --treat-config-hints-as-errors"
+    "knip": "knip --treat-config-hints-as-errors",
+    "check": "npm run lint && npm run knip"
   },
   "dependencies": {
     "allure-commandline": "2.46.2",
