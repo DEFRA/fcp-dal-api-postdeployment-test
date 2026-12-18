@@ -10,6 +10,7 @@ This repo holds a suite of API tests for the DAL.
   - [Debugging local tests](#debugging-local-tests)
 - [Production](#production)
   - [Debugging tests](#debugging-tests)
+- [Code quality checks](#code-quality-checks)
 - [Licence](#licence)
   - [About the licence](#about-the-licence)
 
@@ -116,6 +117,11 @@ To run the check on staged files by hand:
 ```bash
 npm run check:synthetic-ids
 ```
+
+## Code quality checks
+
+After installing the development dependencies, run `npm run check` locally before opening a pull
+request. CI runs the same code quality checks.
 
 ## Licence
 

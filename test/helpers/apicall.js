@@ -8,7 +8,7 @@ const gqlUrl =
     process.env.ENVIRONMENT +
     '.cdp-int.defra.cloud/graphql'
 
-export async function makePostCall(
+export async function makePostCall (
   gqlQueryString,
   gqlVariablesJsonString = '{}'
 ) {
