@@ -26,20 +26,21 @@
     "setup:husky": "node -e \"try { (await import('husky')).default() } catch (e) { if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e }\" --input-type module",
     "report": "allure generate allure-results --single-file --clean",
     "report:publish": "npm run report; ./bin/publish-tests.sh",
-    "check:synthetic-ids": "sfd-id-check --staged"
+    "check:synthetic-ids": "sfd-id-check --staged",
+    "knip": "knip --treat-config-hints-as-errors"
   },
   "dependencies": {
     "allure-commandline": "2.46.2",
-    "allure-js-commons": "3.15.0",
     "axios": "1.22.0",
     "chai": "6.3.0",
-    "esm-module-alias": "2.2.1"
+    "glob": "13.0.7"
   },
   "devDependencies": {
     "allure-mocha": "3.15.0",
     "eslint": "10.16.0",
     "fcp-sfd-core": "github:DEFRA/fcp-sfd-core#95f58ade56b2d0dd0f15bdcba6a5f37a54bcc939",
     "husky": "9.1.7",
+    "knip": "6.55.0",
     "mocha": "12.0.3",
     "neostandard": "0.14.2",
     "prettier": "3.10.2"
