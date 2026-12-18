@@ -1,6 +1,6 @@
 // TODO - pull these strings from a dynamic source
 
-export function getGetPermissionsGroupsGqlQuery() {
+export function getGetPermissionsGroupsGqlQuery () {
   return `query GetPermissionsGroups {
             permissionGroups {
               id
@@ -9,19 +9,19 @@ export function getGetPermissionsGroupsGqlQuery() {
          `
 }
 
-export function getGetBusinessesCustomersGqlQuery() {
+export function getGetBusinessesCustomersGqlQuery () {
   return `query BusinessCustomers ($sbi: ID!) {
-          	business(sbi: $sbi) {
-          		customers {
-                    	crn
-                    	role
-          		}
-          	}
+            business(sbi: $sbi) {
+              customers {
+                      crn
+                      role
+              }
+            }
           }
          `
 }
 
-export function getGetPaymentsGqlQuery() {
+export function getGetPaymentsGqlQuery () {
   return `query GetPayments($sbi: ID!, $userIp: String!) {
             business(sbi: $sbi) {
               payments(userIP: $userIp) {
@@ -45,37 +45,37 @@ export function getGetPaymentsGqlQuery() {
          `
 }
 
-export function getGetCustomerBusinessesGqlQuery() {
+export function getGetCustomerBusinessesGqlQuery () {
   return `query Query ($crn: ID!) {
-          	customer(crn: $crn) {
-          		businesses {
-          			name
-          		}
-          		crn
-          		personId
-          	}
+            customer(crn: $crn) {
+              businesses {
+                name
+              }
+              crn
+              personId
+            }
           }
 
          `
 }
 
-export function getGetCustomersBusinessPermissionsGroupsGqlQuery() {
+export function getGetCustomersBusinessPermissionsGroupsGqlQuery () {
   return `query PermissionGroups($crn: ID!, $sbi: ID!) {
-          	customer(crn: $crn) {
-          		crn
-          		business(sbi: $sbi) {
-          			role
-          			permissionGroups {
-          				level
-          				id
-          			}
-          		}
-          	}
+            customer(crn: $crn) {
+              crn
+              business(sbi: $sbi) {
+                role
+                permissionGroups {
+                  level
+                  id
+                }
+              }
+            }
           }
          `
 }
 
-export function getGetLandCoversGqlQuery() {
+export function getGetLandCoversGqlQuery () {
   return `query GetLandCovers($sbi: ID!, $sheetId: ID!, $parcelId: ID!) {
             business(sbi: $sbi) {
               land {
@@ -92,7 +92,7 @@ export function getGetLandCoversGqlQuery() {
          `
 }
 
-export function getGetLandUsesGqlQuery() {
+export function getGetLandUsesGqlQuery () {
   return `query GetLandUses($sbi: ID!, $sheetId: ID!, $parcelId: ID!) {
             business(sbi: $sbi) {
               land {
@@ -113,7 +113,7 @@ export function getGetLandUsesGqlQuery() {
          `
 }
 
-export function getCountriesCurrenciesGqlQuery() {
+export function getCountriesCurrenciesGqlQuery () {
   return `query ReferenceData {
               referenceData {
                 countriesCurrencies {
@@ -125,7 +125,7 @@ export function getCountriesCurrenciesGqlQuery() {
          `
 }
 
-export function getGetAgreementsGqlQuery() {
+export function getGetAgreementsGqlQuery () {
   return `query Agreements ($sbi: ID!) {
               business(sbi: $sbi) {
                   agreements {
@@ -157,7 +157,7 @@ export function getGetAgreementsGqlQuery() {
          `
 }
 
-export function getGetBusinessBankAccountsGqlQuery() {
+export function getGetBusinessBankAccountsGqlQuery () {
   return `query BankAccounts($sbi: ID!) {
             business(sbi: $sbi) {
               bankAccounts {
@@ -169,7 +169,7 @@ export function getGetBusinessBankAccountsGqlQuery() {
          `
 }
 
-export function getGetLegalStatusesGqlQuery() {
+export function getGetLegalStatusesGqlQuery () {
   return `query ReferenceData {
               referenceData {
                 legalStatuses {
@@ -181,7 +181,7 @@ export function getGetLegalStatusesGqlQuery() {
          `
 }
 
-export function getGetApplicationsGqlQuery() {
+export function getGetApplicationsGqlQuery () {
   return `query Applications($sbi: ID!) {
             business(sbi: $sbi) {
               applications {
@@ -215,7 +215,7 @@ export function getGetApplicationsGqlQuery() {
          `
 }
 
-export function getCreateBusinessGqlMutation(crn) {
+export function getCreateBusinessGqlMutation (crn) {
   return `mutation {
             createBusiness(input:{crn:${crn}, name:"AcmeFarmsLtd",vat:"GB123456789",traderNumber:"TR12345",vendorNumber:"VN67890",address:{withoutUprn:{line1:"1 Farm Lane",line2:"Rural Area",city:"Farmville",postalCode:"FV1 2AB",country:"UK"}},correspondenceAddress:{withoutUprn:{line1:"POBox123",city:"Farmville",postalCode:"FV12AB",country:"UK"}},typeCode:2,email:{address:"info@acmefarms.co.uk"},correspondenceEmail:{address:"correspondence@acmefarms.co.uk"},phone:{landline:"+441234567890",mobile:"+441234567891"},correspondencePhone:{landline:"+441234567892"},legalStatusCode:1,registrationNumbers:{companiesHouse:"12345678",charityCommission:"87654321"},landConfirmed:true,dateStartedFarming:"2021-05-27T12:46:17.305Z"}
             ){
@@ -305,7 +305,7 @@ export function getCreateBusinessGqlMutation(crn) {
          `
 }
 
-export function getUpdateBusinessNameGqlMutation(sbi) {
+export function getUpdateBusinessNameGqlMutation (sbi) {
   return `mutation {
             updateBusinessName(input: {sbi: "${sbi}",name: "newname"}) {
               success
@@ -317,7 +317,7 @@ export function getUpdateBusinessNameGqlMutation(sbi) {
          `
 }
 
-export function getCreateBusinessBankAccountGqlMutation(
+export function getCreateBusinessBankAccountGqlMutation (
   bankSbi,
   bankCrn,
   bankAccountHolderName,
@@ -343,7 +343,7 @@ export function getCreateBusinessBankAccountGqlMutation(
          `
 }
 
-export function getUpdatePersonGqlMutation(crn) {
+export function getUpdatePersonGqlMutation (crn) {
   return `mutation {
             updateCustomerAddress(input: { crn: "${crn}", address: {buildingName: null, buildingNumberRange: null, city: null, country: null, county: null, dependentLocality: null, doubleDependentLocality: null, flatName: null, line1: null, line2: null, line3: null, line4: null, line5: null, pafOrganisationName: null, postalCode: null, street: null, uprn: null } }) {
               customer {
@@ -377,7 +377,7 @@ export function getUpdatePersonGqlMutation(crn) {
          `
 }
 
-export function getGetCphGqlQuery() {
+export function getGetCphGqlQuery () {
   return `query GetCph($sbi: ID!) {
             business(sbi: $sbi) {
               countyParishHoldings {
@@ -395,7 +395,7 @@ export function getGetCphGqlQuery() {
          `
 }
 
-export function getGetLandParcelsGqlQuery() {
+export function getGetLandParcelsGqlQuery () {
   return `query GetLandParcels($sbi: ID!) {
             business(sbi: $sbi) {
               land {
@@ -412,7 +412,7 @@ export function getGetLandParcelsGqlQuery() {
          `
 }
 
-export function getGetLandCoverSummaryGqlQuery() {
+export function getGetLandCoverSummaryGqlQuery () {
   return `query GetLandCoverSummary($sbi: ID!) {
             business(sbi: $sbi) {
               land {
@@ -429,59 +429,59 @@ export function getGetLandCoverSummaryGqlQuery() {
          `
 }
 
-export function getGetMessagesGqlQuery() {
+export function getGetMessagesGqlQuery () {
   return `query BusinessMessages($crn: ID!, $sbi: ID!) {
-          	customer(crn: $crn) {
-          		personId
-          		crn
-          		business(sbi: $sbi) {
-          			messages {
-          				id
-          				subject
-          				date
-          				body
-          				read
-          				deleted
-          			}
-          		}
-          	}
+            customer(crn: $crn) {
+              personId
+              crn
+              business(sbi: $sbi) {
+                messages {
+                  id
+                  subject
+                  date
+                  body
+                  read
+                  deleted
+                }
+              }
+            }
           }
          `
 }
 
-export function getGetAuthorisationsGqlQuery() {
+export function getGetAuthorisationsGqlQuery () {
   return `query Customer ($crn: ID!, $sbi: ID!) {
-          	customer(crn: $crn) {
-          		crn
-          		business(sbi: $sbi) {
-          			role
-          			permissionGroups {
-          				level
-          				id
-          			}
-          		}
-          	}
+            customer(crn: $crn) {
+              crn
+              business(sbi: $sbi) {
+                role
+                permissionGroups {
+                  level
+                  id
+                }
+              }
+            }
           }
          `
 }
 
-export function getGetAuthenticateQuestionsGqlQuery() {
+export function getGetAuthenticateQuestionsGqlQuery () {
   return `query Customer ($crn: ID!) {
-          	customer(crn: $crn) {
-          		crn
-          		authenticationQuestions {
-          			isFound
-          			updatedAt
-          			memorableDate
-          			memorableEvent
-          			memorableLocation
-          		}
-          	}
+            customer(crn: $crn) {
+              crn
+              authenticationQuestions {
+                isFound
+                updatedAt
+                memorableDate
+                memorableEvent
+                memorableLocation
+              }
+            }
           }
          `
 }
 
-export function getGetCustomerDetailsGqlQuery() {
+export function getGetCustomerDetailsGqlQuery () {
   return `query GetCustomerDetails($crn: ID!) {
             customer(crn: $crn) {
               crn
@@ -536,7 +536,7 @@ export function getGetCustomerDetailsGqlQuery() {
          `
 }
 
-export function getToggleBusinessLockGqlQuery() {
+export function getToggleBusinessLockGqlQuery () {
   return `mutation UnlockBusiness ($input: UpdateBusinessLockUnlockInput!) {
                   updateBusinessUnlock(input: $input) {
                       success
@@ -553,7 +553,7 @@ export function getToggleBusinessLockGqlQuery() {
         `
 }
 
-export function getGetBusinessDetailsGqlQuery() {
+export function getGetBusinessDetailsGqlQuery () {
   return `query GetBusinessDetails($sbi: ID!) {
             business(sbi: $sbi) {
               info {
@@ -658,7 +658,7 @@ export function getGetBusinessDetailsGqlQuery() {
          `
 }
 
-export function getBusinessSearchGqlQuery() {
+export function getBusinessSearchGqlQuery () {
   return `query BusinessSearch(
               $searchString: String!
               $searchType: BusinessSearchFieldType!
@@ -715,7 +715,7 @@ export function getBusinessSearchGqlQuery() {
          `
 }
 
-export function getCustomerSearchGqlQuery() {
+export function getCustomerSearchGqlQuery () {
   return `query CustomerSearch(
               $searchString: String!
               $searchType: CustomerSearchFieldType!
@@ -766,7 +766,7 @@ export function getCustomerSearchGqlQuery() {
          `
 }
 
-export function getPermittedFunctionsGqlQuery() {
+export function getPermittedFunctionsGqlQuery () {
   return `query PermittedFunctions($functions: [String!]!, $sbi: ID!) {
             business(sbi: $sbi) {
               permittedFunctions(functions: $functions) {
@@ -778,14 +778,14 @@ export function getPermittedFunctionsGqlQuery() {
          `
 }
 
-export function getIsCustomerEmailRegisteredGqlQuery() {
+export function getIsCustomerEmailRegisteredGqlQuery () {
   return `query Query($email: String!) {
             isCustomerEmailRegistered(email: $email)
           }
          `
 }
 
-export function getUpdateCustomerEmailGqlMutation() {
+export function getUpdateCustomerEmailGqlMutation () {
   return `mutation UpdateCustomerEmail($input: UpdateCustomerEmailInput!) {
             updateCustomerEmail(input: $input) {
               success
@@ -794,7 +794,7 @@ export function getUpdateCustomerEmailGqlMutation() {
          `
 }
 
-export function getUpdateLockCustomerGqlMutation() {
+export function getUpdateLockCustomerGqlMutation () {
   return `mutation UpdateLockCustomer($input: UpdateLockCustomerInput!) {
             updateLockCustomer(input: $input) {
               success
@@ -803,7 +803,7 @@ export function getUpdateLockCustomerGqlMutation() {
          `
 }
 
-export function getUpdateUnlockCustomerGqlMutation() {
+export function getUpdateUnlockCustomerGqlMutation () {
   return `mutation UpdateUnlockCustomer($input: UpdateUnlockCustomerInput!) {
             updateUnlockCustomer(input: $input) {
               success
@@ -812,7 +812,7 @@ export function getUpdateUnlockCustomerGqlMutation() {
          `
 }
 
-export function getDeactivateCustomerGqlMutation() {
+export function getDeactivateCustomerGqlMutation () {
   return `mutation updateDeactivateCustomer($input: UpdateDeactivateCustomerInput!) {
                 updateDeactivateCustomer(input: $input) {
                   success
@@ -821,7 +821,7 @@ export function getDeactivateCustomerGqlMutation() {
          `
 }
 
-export function getDeactivateBusinessGqlMutation() {
+export function getDeactivateBusinessGqlMutation () {
   return `mutation DeactivateBusiness($input: UpdateBusinessDeactivateInput!)
           {
             updateBusinessDeactivate(input: $input)
@@ -843,7 +843,7 @@ export function getDeactivateBusinessGqlMutation() {
          `
 }
 
-export function getReactivateBusinessGqlMutation() {
+export function getReactivateBusinessGqlMutation () {
   return `mutation UpdateBusinessReactivate ($input: UpdateBusinessReactivateInput!)
           {
             updateBusinessReactivate(input: $input)
@@ -865,7 +865,7 @@ export function getReactivateBusinessGqlMutation() {
          `
 }
 
-export function getUpdateCustomerAuthenticationQuestionsGqlMutation() {
+export function getUpdateCustomerAuthenticationQuestionsGqlMutation () {
   return `mutation UpdateCustomerAuthenticationQuestions ($input: UpdateCustomerAuthenticationQuestionsInput!)
           {
             updateCustomerAuthenticationQuestions(input: $input)
@@ -885,7 +885,7 @@ export function getUpdateCustomerAuthenticationQuestionsGqlMutation() {
          `
 }
 
-export function getCreateCustomerGqlMutation() {
+export function getCreateCustomerGqlMutation () {
   return `mutation createCustomer($input: CreateCustomerInput!) {
                 createCustomer(input: $input) {
                   success
@@ -898,7 +898,7 @@ export function getCreateCustomerGqlMutation() {
          `
 }
 
-export function getDeleteCustomerGqlMutation() {
+export function getDeleteCustomerGqlMutation () {
   return `mutation DeleteCustomerFromBusiness($input: DeleteCustomerFromBusinessInput!) {
             deleteCustomerFromBusiness(input: $input) {
               success
@@ -908,7 +908,7 @@ export function getDeleteCustomerGqlMutation() {
          `
 }
 
-export function getAddCustomerGqlMutation() {
+export function getAddCustomerGqlMutation () {
   return `mutation AddCustomerToBusiness($input: CustomerPermissionsAndRelationshipToBusinessInput!) {
             addCustomerToBusiness(input: $input) {
               success
@@ -918,7 +918,7 @@ export function getAddCustomerGqlMutation() {
          `
 }
 
-export function getDuplicateCustomerGqlQuery() {
+export function getDuplicateCustomerGqlQuery () {
   return `query CustomerDuplicate($input: CustomerDuplicateInput!) {
             customerDuplicate(input: $input) {
               crn

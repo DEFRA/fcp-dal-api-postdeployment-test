@@ -1,3 +1,9 @@
 package-lock.json
 node_modules
 docker
+
+# JavaScript formatting is handled by neostandard
+**/*.js
+**/*.mjs
+**/*.cjs
+**/*.jsx
