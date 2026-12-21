@@ -14,6 +14,6 @@ RUN apk add --no-cache jq
 WORKDIR /app
 
 COPY . .
-RUN npm install
+RUN npm ci --ignore-scripts
 
 ENTRYPOINT [ "./entrypoint.sh" ]
