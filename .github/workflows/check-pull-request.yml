@@ -22,14 +22,29 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Dependency Review
+        uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4
+        with:
+          fail-on-severity: low
+          fail-on-scopes: runtime, development, unknown
+
       - name: Test code and Create Test Coverage Reports
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - run: npm run format:check
-      - run: npm run lint
+
+      - run: npm ci --ignore-scripts
+
+      - name: Audit dependencies
+        continue-on-error: true
+        run: npm audit --include=dev --audit-level=low
+
+      - name: Code quality checks
+        run: npm run check
+
+      - name: Test Docker Image Build
+        run: docker build --no-cache --tag fcp-dal-api-postdeployment-test .
 
   synthetic-ids:
     name: Check for real-looking CRNs and SBIs

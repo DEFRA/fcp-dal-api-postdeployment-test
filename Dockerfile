@@ -1,4 +1,4 @@
-FROM node:22.23.5-alpine3.24
+FROM node:24.24.0-alpine3.24
 
 ENV TZ="Europe/London"
 
@@ -14,6 +14,6 @@ RUN apk add --no-cache jq
 WORKDIR /app
 
 COPY . .
-RUN npm install
+RUN npm ci --ignore-scripts
 
 ENTRYPOINT [ "./entrypoint.sh" ]

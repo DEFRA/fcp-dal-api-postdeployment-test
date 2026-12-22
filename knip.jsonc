@@ -1,0 +1,10 @@
+{
+  // Git hook setup and a Mocha reporter loaded by name.
+  "ignoreDependencies": ["husky", "allure-mocha"],
+  // Additional runtime or developer entry points.
+  "entry": ["docker/scripts/mongodb/10-database-setup.js"],
+  // Tests discovered programmatically by the Mocha runner.
+  "mocha": {
+    "entry": ["test/**/*.js"]
+  }
+}
