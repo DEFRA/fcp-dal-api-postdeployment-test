@@ -34,7 +34,7 @@
     "allure-commandline": "2.46.2",
     "axios": "1.22.0",
     "chai": "6.3.0",
-    "glob": "14.0.9"
+    "glob": "15.0.5"
   },
   "devDependencies": {
     "allure-mocha": "3.16.0",
