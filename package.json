@@ -37,7 +37,7 @@
     "glob": "14.0.9"
   },
   "devDependencies": {
-    "allure-mocha": "3.15.0",
+    "allure-mocha": "3.16.0",
     "eslint": "10.17.0",
     "fcp-sfd-core": "github:DEFRA/fcp-sfd-core#95f58ade56b2d0dd0f15bdcba6a5f37a54bcc939",
     "husky": "9.1.7",
